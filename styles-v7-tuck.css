@@ -1,0 +1,7 @@
+/* Keep the approved layout/type scale; only identify the new print-fit frame. */
+.drawing-legend .print-frame-line { border-top: 1px dashed #6b826d; }
+.drawing-legend { flex-shrink: 0; }
+.quote-block .rate-note { color: #746653; margin-top: 3px; }
+@media (max-width: 600px) {
+  .drawing-legend .print-frame-line { width: 28px; }
+}

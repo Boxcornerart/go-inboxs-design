@@ -1,0 +1,24 @@
+#contact .qr-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 5px 0;
+  color: var(--orange-ink);
+  font: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+#contact .qr-inline .icon { width: 14px; height: 14px; }
+#contact-phone { white-space: nowrap; }
+#line-link { margin-top: 14px; }
+#line-qr-dialog { max-width: 400px; }
+#line-qr-image { width: min(240px, 100%); height: auto; margin: 12px auto 14px; }
+#line-qr-dialog .line-qr-caption { font-size: calc(13px * var(--type-scale)); line-height: 1.8; color: var(--muted); text-align: center; margin-bottom: 18px; }
+@media (max-width: 680px) {
+  #contact .qr-inline { margin-left: 7px; }
+  #line-qr-image { width: min(220px, 100%); }
+}

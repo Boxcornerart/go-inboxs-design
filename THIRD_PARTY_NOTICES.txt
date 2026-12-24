@@ -1,0 +1,9 @@
+Go inboxs Design - third-party notices
+
+Three.js 0.188.0 and OrbitControls: MIT.
+See vendor/three-0.188.0/LICENSE and README.md.
+
+Mitr by The Mitr Project Authors: SIL Open Font License 1.1.
+See assets/fonts/OFL.txt.
+
+Keep these license files with redistributed copies.

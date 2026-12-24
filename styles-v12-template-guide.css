@@ -1,0 +1,8 @@
+.template-usage { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; color: #6f6f76; font-size: calc(var(--type-scale, 1) * 14px); line-height: 1.55; }
+.template-usage .icon { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--orange); }
+@media (min-width: 901px) {
+  .box-form .template-block { margin-bottom: 14px; }
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  .drawing-panel { min-height: 592px; }
+}

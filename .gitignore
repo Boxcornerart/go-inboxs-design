@@ -1,0 +1,14 @@
+# Secrets
+*.pem
+*.key
+*.ppk
+.env
+.env.*
+
+# Local files
+.claude/settings.local.json
+node_modules/
+*.log
+*.tgz
+Thumbs.db
+.DS_Store

@@ -1,0 +1,48 @@
+/* Every explicit UI font-size is multiplied once in the three source stylesheets.
+   Inherited text inherits its parent's result: no nested percentage reduction. */
+:root { --type-scale: .9; --header-logo-scale: 1.25; --font-family: Mitr, sans-serif; }
+body, button, input, select, textarea { font-synthesis: none; }
+.preview-tabs button { min-height: 44px; }
+
+/* Use the owner's vector outlines instead of font glyphs and a floating CSS dot.
+   The latest header adjustment enlarges the logo 25% from its 90% display size.
+   Body typography keeps the requested 90% scale; the SVG keeps its own ratio. */
+.wordmark {
+  --logo-original-width: 154px;
+  --logo-original-height: 45px;
+  width: calc(var(--logo-original-width) * var(--type-scale) * var(--header-logo-scale));
+  height: calc(var(--logo-original-height) * var(--type-scale) * var(--header-logo-scale));
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex: none;
+}
+.wordmark .wordmark-logo {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  flex: none;
+}
+.dieline-svg text { font-size: calc(var(--dieline-font) * var(--type-scale)); }
+.main-navigation a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 901px) {
+  .main-navigation { font-size: calc(var(--type-scale) * clamp(14px, 1.3vw, 18px)); }
+  .wordmark {
+    --logo-original-width: 176px;
+    --logo-original-height: calc(.95 * clamp(31px, 2.95vw, 41px) + clamp(10px, .93vw, 13px) + 4px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  .wordmark { --logo-original-width: 150px; }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .wordmark { --logo-original-width: 132px; --logo-original-height: 40px; }
+}
+@media (max-width: 680px) {
+  .wordmark { --logo-original-width: 121px; --logo-original-height: 39px; }
+  .main-navigation { font-size: calc(14px * var(--type-scale)); }
+}

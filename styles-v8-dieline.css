@@ -1,0 +1,17 @@
+/* CAD preview: hairlines, white board, and solid colors throughout the drawing. */
+.dieline-cad { shape-rendering: geometricPrecision; }
+.dieline-cad text { font-weight: 300; stroke: none; }
+.dieline-cad [data-path-kind="cut"] { stroke: #7866b5; }
+.dieline-cad [data-path-kind="fold"] { stroke: #d58b55; }
+.drawing-legend .cut-line { border-top: 1px solid #7866b5; }
+.drawing-legend .crease-line { border-top: 1px solid #d58b55; }
+.drawing-legend .print-frame-line { border-top: 1px solid #72aaa0; }
+.cad-parameters { border-top: 1px solid #e7e7e9; margin-top: 18px; padding-top: 13px; }
+.cad-parameters summary { color: #6d6e74; cursor: pointer; font-size: calc(var(--type-scale, 1) * 13px); }
+.cad-parameters dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; row-gap: 10px; margin: 15px 0 0; }
+.cad-parameters dl > div { display: flex; justify-content: space-between; gap: 8px; font-size: calc(var(--type-scale, 1) * 12px); }
+.cad-parameters dt { color: #7e8087; }
+.cad-parameters dd { margin: 0; color: #393a40; white-space: nowrap; }
+@media(max-width: 480px) {
+  .cad-parameters dl { grid-template-columns: 1fr; gap: 8px; }
+}
