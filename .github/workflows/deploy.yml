@@ -1,0 +1,42 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; let a running one finish.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build and test the image
+        run: |
+          docker build -t site .
+          docker run -d --name site -p 127.0.0.1:8080:80 site
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/ | cmp - index.html
+
+      - name: Deploy to EC2
+        env:
+          DEPLOY_KEY: ${{ secrets.EC2_DEPLOY_KEY }}
+        run: |
+          set -o pipefail
+          install -m 600 /dev/null "$RUNNER_TEMP/key"
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
+          git archive --format=tar.gz HEAD | ssh -i "$RUNNER_TEMP/key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=deploy/known_hosts \
+            ubuntu@goinboxs.com "sudo -n /usr/local/lib/go-inboxs/receive.sh $GITHUB_SHA"
+
+      - name: Check the live site
+        run: curl -fsS --retry 5 --retry-delay 2 --retry-all-errors https://goinboxs.com/ | cmp - index.html
