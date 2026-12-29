@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Check calculator and spec handoff
+        run: node --test tests/storefront.test.cjs
+
       - name: Build and test the image
         run: |
           docker build -t site .

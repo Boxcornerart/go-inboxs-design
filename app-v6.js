@@ -233,11 +233,12 @@
     const rateNote = isPriced() ? '<p class="summary-note">ชุดเรตเสนอ ' + esc(result.quote.ratesVersion) + (result.quote.rateStatus === 'new-proposal' ? ' · เรตเสนอใหม่ รอยืนยัน' : '') + '</p>' : '';
     $('#handoff-summary').innerHTML = '<dl>' + rows + '</dl><p class="summary-note">' + (isPriced() ? 'รวม VAT และส่งมาตรฐาน 1 จุดแล้ว · หนึ่งแบบพิมพ์' : esc(result.message)) + '</p>' + modelNote + rateNote + '<p class="summary-note">ราคาเสนอ · รอตรวจยืนยันก่อนเริ่มงาน</p>';
     const line = validLineUrl();
-    $('#handoff-contact-note').textContent = line ? 'คัดลอกสเปกแล้วเปิด LINE เพื่อส่งให้แอดมินได้ ข้อมูลยังไม่ถูกส่งจนกว่าคุณกดส่งใน LINE' : 'ช่องทาง LINE ของแบรนด์อยู่ระหว่างเตรียมให้บริการ คุณคัดลอกสเปกเก็บไว้ก่อนได้ ยังไม่มีการส่งข้อมูลจากหน้านี้';
+    $('#handoff-contact-note').textContent = line ? 'คัดลอกสเปก → เปิด LINE → วางข้อความในแชต แล้วกดส่งให้แอดมิน' : 'ช่องทาง LINE ของแบรนด์อยู่ระหว่างเตรียมให้บริการ คุณคัดลอกสเปกเก็บไว้ก่อนได้ ยังไม่มีการส่งข้อมูลจากหน้านี้';
     $('#line-link').hidden = !line;
     if (line) $('#line-link').href = line;
     $('#copy-status').textContent = '';
     $('#copy-fallback').hidden = true;
+    $('#copy-fallback').value = '';
   }
 
   function validLineUrl() {
@@ -274,16 +275,17 @@
 
   async function copyBrief() {
     const text = briefText();
+    const field = $('#copy-fallback');
+    field.value = text;
+    field.hidden = true;
     try {
       await navigator.clipboard.writeText(text);
-      $('#copy-status').textContent = 'คัดลอกสเปกแล้ว ยังไม่ได้ส่งถึงแอดมิน';
+      $('#copy-status').textContent = 'คัดลอกสเปกแล้ว เปิด LINE แล้ววางข้อความในแชตและกดส่ง';
     } catch (_) {
-      const field = $('#copy-fallback');
-      field.value = text;
       field.hidden = false;
       field.focus();
       field.select();
-      $('#copy-status').textContent = 'เลือกข้อความไว้แล้ว กดคัดลอกเพื่อเก็บสเปก';
+      $('#copy-status').textContent = 'คัดลอกอัตโนมัติไม่ได้ เลือกข้อความในช่องแล้วคัดลอก (คอมใช้ Ctrl+C หรือมือถือแตะค้าง) จากนั้นเปิด LINE แล้ววางและกดส่ง';
     }
   }
 
