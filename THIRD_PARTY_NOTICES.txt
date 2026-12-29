@@ -7,3 +7,8 @@ Mitr by The Mitr Project Authors: SIL Open Font License 1.1.
 See assets/fonts/OFL.txt.
 
 Keep these license files with redistributed copies.
+
+Noto Sans Thai variable font
+Source: https://github.com/google/fonts/tree/main/ofl/notosansthai
+Copyright 2022 The Noto Project Authors. SIL Open Font License 1.1.
+License included at assets/fonts/noto-sans-thai-v2/OFL.txt.

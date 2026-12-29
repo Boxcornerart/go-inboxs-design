@@ -1,0 +1,72 @@
+/* Match the approved raster reference with a real Thai/Latin/numeric font.
+   The reference is generated artwork, not a document embedding a named font. */
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("assets/fonts/noto-sans-thai-v2/NotoSansThai-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+}
+:root {
+  --font-family: "Noto Sans Thai", sans-serif;
+  --body: var(--font-family);
+  --numbers: var(--font-family);
+}
+body { font-weight: 400; }
+body, button, input, select, textarea { font-family: var(--font-family); font-synthesis: none; }
+.main-navigation, .preview-tabs button, .quantity-selector button { font-weight: 400; }
+.preview-tabs button[aria-selected="true"], .quantity-selector button[aria-pressed="true"], input[type="number"] { font-weight: 500; }
+.field-title { font-weight: 500; }
+.quote-main strong, .mobile-quote strong { font-weight: 600; }
+.quote-main strong span { font-weight: 500; }
+.dieline-svg text { font-weight: 400; }
+.dieline-svg .dimension-total { font-weight: 500; }
+
+/* Keep the existing .9 scale once, while matching the reference's hierarchy. */
+#prepare h2, #faq h2 { font-size: calc(var(--type-scale) * 36px); font-weight: 600; }
+#prepare .order-heading > p, #faq .support-heading > p {
+  font-size: calc(var(--type-scale) * 18px);
+  font-weight: 400;
+}
+#prepare .step-number { font-size: calc(var(--type-scale) * 44px); font-weight: 400; }
+#prepare .order-timeline h3 { font-size: calc(var(--type-scale) * 19px); font-weight: 600; }
+#prepare .order-timeline p { font-size: calc(var(--type-scale) * 17px); font-weight: 400; }
+#prepare .order-notes p, #prepare .order-conditions { font-size: calc(var(--type-scale) * 15px); font-weight: 400; }
+#prepare .order-conditions summary { font-size: calc(var(--type-scale) * 16px); font-weight: 400; }
+#faq .faq-grid summary { font-size: calc(var(--type-scale) * 20px); font-weight: 500; }
+#faq .faq-grid details p { font-size: calc(var(--type-scale) * 16px); font-weight: 400; }
+#faq .faq-grid details > .text-link { font-size: calc(var(--type-scale) * 15px); font-weight: 400; }
+#contact h2 { font-size: calc(var(--type-scale) * 35px); font-weight: 600; }
+#contact .contact-copy > p { font-size: calc(var(--type-scale) * 17px); font-weight: 400; }
+#contact .contact-actions .button { font-size: calc(var(--type-scale) * 17px); font-weight: 500; }
+#contact .contact-phone-link { font-size: calc(var(--type-scale) * 19px); font-weight: 400; }
+#contact .contact-actions .qr-inline { font-size: calc(var(--type-scale) * 16px); font-weight: 400; }
+#contact .contact-packshot figcaption { font-weight: 400; }
+.site-footer nav button { font-size: calc(var(--type-scale) * 14px); font-weight: 400; }
+.site-footer > p { font-size: calc(var(--type-scale) * 13px); font-weight: 400; }
+
+@media (min-width: 681px) and (max-width: 1050px) {
+  #prepare .order-timeline h3 { font-size: calc(var(--type-scale) * 17px); }
+  #prepare .order-timeline p { font-size: calc(var(--type-scale) * 15px); }
+  #prepare .order-notes { flex-wrap: wrap; gap: 7px 20px; }
+}
+@media (max-width: 680px) {
+  #prepare h2, #faq h2 { font-size: calc(var(--type-scale) * 28px); }
+  #prepare .order-heading > p, #faq .support-heading > p { font-size: calc(var(--type-scale) * 16px); }
+  #prepare .step-number { font-size: calc(var(--type-scale) * 33px); }
+  #prepare .order-timeline h3 { font-size: calc(var(--type-scale) * 18px); }
+  #prepare .order-timeline p { font-size: calc(var(--type-scale) * 16px); }
+  #prepare .order-notes p { font-size: calc(var(--type-scale) * 14px); }
+  #prepare .order-conditions summary { font-size: calc(var(--type-scale) * 14px); }
+  #faq .faq-grid summary { font-size: calc(var(--type-scale) * 18px); }
+  #faq .faq-grid details p { font-size: calc(var(--type-scale) * 16px); }
+  #faq .faq-grid details > .text-link { font-size: calc(var(--type-scale) * 14px); }
+  #contact h2 { font-size: calc(var(--type-scale) * 31px); }
+  #contact .contact-copy > p { font-size: calc(var(--type-scale) * 16px); }
+  #contact .contact-actions .button { font-size: calc(var(--type-scale) * 16px); }
+  #contact .contact-phone-link { font-size: calc(var(--type-scale) * 18px); }
+  #contact .contact-actions .qr-inline { font-size: calc(var(--type-scale) * 16px); }
+  .site-footer nav button { font-size: calc(var(--type-scale) * 13px); }
+  .site-footer > p { font-size: calc(var(--type-scale) * 12px); }
+}
