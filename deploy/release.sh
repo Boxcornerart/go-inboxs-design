@@ -10,7 +10,7 @@ image=go-inboxs:$(date -u +%Y%m%d-%H%M%S)-$2
 exec 9>/run/lock/go-inboxs-release.lock
 flock 9
 
-start() { # name port image
+start() { # name port image; an empty host port lets Docker allocate one
     docker run -d --name "$1" --restart unless-stopped --memory 64m \
         --log-opt max-size=10m --log-opt max-file=3 \
         -p "127.0.0.1:$2:80" "$3" >/dev/null
@@ -26,12 +26,18 @@ healthy() { # port
 docker build -t "$image" .
 
 docker rm -f go-inboxs-check >/dev/null 2>&1 || true
-if ! start go-inboxs-check 8084 "$image" || ! healthy 8084; then
+check_port=''
+if start go-inboxs-check '' "$image"; then
+    check_port=$(docker port go-inboxs-check 80/tcp |
+        sed -n 's/^127\.0\.0\.1:\([0-9][0-9]*\)$/\1/p')
+fi
+if [ -z "$check_port" ] || ! healthy "$check_port"; then
     docker logs --tail 20 go-inboxs-check || true
     docker rm -f go-inboxs-check >/dev/null 2>&1 || true
     echo "New image failed its test; the live site was not changed." >&2
     exit 1
 fi
+echo "Checked new image on 127.0.0.1:$check_port"
 docker rm -f go-inboxs-check >/dev/null
 
 previous=$(docker inspect -f '{{.Config.Image}}' go-inboxs 2>/dev/null || true)
