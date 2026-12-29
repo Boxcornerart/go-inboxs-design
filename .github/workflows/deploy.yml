@@ -29,6 +29,9 @@ jobs:
           docker run -d --name site -p 127.0.0.1:8080:80 site
           curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/ | cmp - index.html
 
+      - name: Test release with the old staging port occupied
+        run: sh tests/release.sh
+
       - name: Deploy to EC2
         env:
           DEPLOY_KEY: ${{ secrets.EC2_DEPLOY_KEY }}
