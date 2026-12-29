@@ -1,4 +1,4 @@
-name: Inspect deploy port
+name: Repair storefront staging port
 on:
   push:
     branches: [codex/deploy-port-diagnostics]
@@ -7,22 +7,50 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - name: Read staging port and deploy permissions
+      - name: Test storefront and release with port 8084 occupied
+        run: |
+          node --test tests/storefront.test.cjs
+          docker build -t site .
+          sh tests/release.sh
+      - name: Install the reviewed release helper with backup
         env:
           DEPLOY_KEY: ${{ secrets.EC2_DEPLOY_KEY }}
         run: |
           install -m 600 /dev/null "$RUNNER_TEMP/key"
           printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
+          new_hash=$(sha256sum deploy/release.sh | cut -d ' ' -f 1)
+          old_hash=b824c033e1ff967be20a5f8fb03e53ddf3b3e070804a6e72a2673ee809482aee
+          staged=/tmp/go-inboxs-release-$GITHUB_SHA.sh
+          scp -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o ConnectTimeout=20 -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=deploy/known_hosts deploy/release.sh "ubuntu@goinboxs.com:$staged"
           ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes \
             -o ConnectTimeout=20 -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile=deploy/known_hosts ubuntu@goinboxs.com 'sh -s' <<'REMOTE'
-          set +e
-          id -un
-          ss -ltnp 'sport = :8084'
-          docker ps --format '{{.Names}} {{.Ports}}'
-          sudo -n -l
-          ls -l /usr/local/lib/go-inboxs/release.sh
+            -o UserKnownHostsFile=deploy/known_hosts ubuntu@goinboxs.com \
+            "sudo -n sh -s -- $new_hash $old_hash $staged" <<'REMOTE'
+          set -eu
+          new_hash=$1
+          old_hash=$2
+          staged=$3
+          target=/usr/local/lib/go-inboxs/release.sh
+          test -f "$target" && test ! -L "$target"
+          test -f "$staged" && test ! -L "$staged"
+          test "$(sha256sum "$staged" | cut -d ' ' -f 1)" = "$new_hash"
+          sh -n "$staged"
+          exec 9>/run/lock/go-inboxs-release.lock
+          flock 9
+          current=$(sha256sum "$target" | cut -d ' ' -f 1)
+          if [ "$current" = "$new_hash" ]; then echo 'Reviewed helper is already installed.'; exit 0; fi
+          test "$current" = "$old_hash"
+          backup=$target.before-free-port-$old_hash
+          if [ ! -e "$backup" ]; then cp -p "$target" "$backup"; fi
+          next=$(mktemp "$target.next.XXXXXX")
+          trap 'rm -f -- "$next"' EXIT
+          install -o root -g root -m 755 "$staged" "$next"
+          mv -f -- "$next" "$target"
+          rm -f -- "$staged"
+          sha256sum "$target"
           REMOTE
