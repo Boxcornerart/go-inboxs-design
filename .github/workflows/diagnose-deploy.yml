@@ -1,0 +1,28 @@
+name: Inspect deploy port
+on:
+  push:
+    branches: [codex/deploy-port-diagnostics]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read staging port and deploy permissions
+        env:
+          DEPLOY_KEY: ${{ secrets.EC2_DEPLOY_KEY }}
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/key"
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
+          ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o ConnectTimeout=20 -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=deploy/known_hosts ubuntu@goinboxs.com 'sh -s' <<'REMOTE'
+          set +e
+          id -un
+          ss -ltnp 'sport = :8084'
+          docker ps --format '{{.Names}} {{.Ports}}'
+          sudo -n -l
+          ls -l /usr/local/lib/go-inboxs/release.sh
+          REMOTE
